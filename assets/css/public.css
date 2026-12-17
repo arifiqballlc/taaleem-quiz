@@ -1,0 +1,608 @@
+/**
+ * Taaleem Online Quiz - Public Styles.
+ */
+
+/* ========================================
+   1. Quiz container and design variables
+   ======================================== */
+
+.toq-quiz-container {
+    --toq-primary: #2563eb;
+    --toq-primary-hover: #1d4ed8;
+    --toq-primary-light: #eff6ff;
+
+    --toq-success: #16a34a;
+    --toq-success-light: #f0fdf4;
+    --toq-success-text: #166534;
+
+    --toq-danger: #dc2626;
+    --toq-danger-light: #fef2f2;
+    --toq-danger-text: #991b1b;
+
+    --toq-border: #e5e7eb;
+    --toq-text: #1f2937;
+    --toq-text-secondary: #4b5563;
+    --toq-text-muted: #6b7280;
+
+    --toq-white: #ffffff;
+    --toq-background: #f9fafb;
+    --toq-surface: #f8fafc;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 900px;
+    max-width: min(100%, 900px);
+    min-width: 0;
+
+    margin: 30px auto;
+    padding: 30px;
+
+    background: var(--toq-white);
+    border: 1px solid var(--toq-border);
+    border-radius: 12px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--toq-text);
+
+    overflow-wrap: anywhere;
+    scroll-margin-top: 100px;
+}
+
+.toq-quiz-container *,
+.toq-quiz-container *::before,
+.toq-quiz-container *::after {
+    box-sizing: border-box;
+}
+
+/* Preserve the hidden state against theme styles. */
+
+.toq-quiz-container [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   2. Quiz title and description
+   ======================================== */
+
+.toq-quiz-container .toq-quiz-title {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--toq-text);
+    margin: 0 0 15px;
+}
+
+.toq-quiz-container .toq-quiz-description {
+    font-size: 16px;
+    color: var(--toq-text-secondary);
+    margin-bottom: 20px;
+}
+
+.toq-quiz-container .toq-question-count {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--toq-text-muted);
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   3. Progress bar
+   ======================================== */
+
+.toq-quiz-container .toq-progress-wrapper {
+    min-width: 0;
+    max-width: 100%;
+    margin-bottom: 30px;
+}
+
+.toq-quiz-container .toq-progress-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--toq-text-secondary);
+    margin-bottom: 10px;
+}
+
+.toq-quiz-container .toq-progress-track {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 10px;
+
+    background: var(--toq-border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.toq-quiz-container .toq-progress-fill {
+    width: 0;
+    height: 100%;
+
+    background: var(--toq-primary);
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+/* ========================================
+   4. Question cards
+   ======================================== */
+
+.toq-quiz-container .toq-quiz-questions {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.toq-quiz-container .toq-public-question {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    padding: 20px;
+    margin: 0 0 25px;
+
+    border: 1px solid var(--toq-border);
+    border-radius: 10px;
+    background: var(--toq-white);
+}
+
+.toq-quiz-container .toq-public-question legend {
+    max-width: 100%;
+    padding: 0 8px;
+
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--toq-text);
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   5. Answer options
+   ======================================== */
+
+.toq-quiz-container .toq-public-answer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    padding: 14px 16px;
+    margin: 12px 0;
+
+    background: var(--toq-background);
+    border: 1px solid var(--toq-border);
+    border-radius: 8px;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    transition: background 0.2s,
+                border-color 0.2s;
+}
+
+.toq-quiz-container .toq-public-answer > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.toq-quiz-container .toq-public-answer input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--toq-primary);
+}
+
+/* Highlight answers before submission only. */
+
+.toq-quiz-container .toq-public-answer:hover:has(input:not(:disabled)),
+.toq-quiz-container .toq-public-answer:has(input:checked:not(:disabled)) {
+    background: var(--toq-primary-light);
+    border-color: var(--toq-primary);
+}
+
+.toq-quiz-container .toq-public-answer:focus-within {
+    outline: 2px solid var(--toq-primary);
+    outline-offset: 2px;
+}
+
+/* Disable the pointer cursor after submission. */
+
+.toq-quiz-container .toq-public-answer:has(input:disabled) {
+    cursor: default;
+}
+
+/* ========================================
+   6. Correct and incorrect answers
+   ======================================== */
+
+.toq-quiz-container .toq-public-answer.toq-correct {
+    background: var(--toq-success-light);
+    border-color: var(--toq-success);
+    color: var(--toq-success-text);
+}
+
+.toq-quiz-container .toq-public-answer.toq-correct input[type="radio"] {
+    accent-color: var(--toq-success);
+}
+
+.toq-quiz-container .toq-public-answer.toq-incorrect {
+    background: var(--toq-danger-light);
+    border-color: var(--toq-danger);
+    color: var(--toq-danger-text);
+}
+
+.toq-quiz-container .toq-public-answer.toq-incorrect input[type="radio"] {
+    accent-color: var(--toq-danger);
+}
+
+/* ========================================
+   7. Hint boxes
+   ======================================== */
+
+.toq-quiz-container .toq-hint-box {
+    min-width: 0;
+    max-width: 100%;
+
+    margin-top: 15px;
+    padding: 12px 15px;
+
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+
+    font-size: 14px;
+}
+
+.toq-quiz-container .toq-hint-box summary {
+    color: #92400e;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.toq-quiz-container .toq-hint-box p {
+    margin: 10px 0 0;
+    color: #78350f;
+}
+
+/* ========================================
+   8. Answer feedback
+   ======================================== */
+
+.toq-quiz-container .toq-answer-feedback {
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.toq-quiz-container .toq-feedback-correct {
+    color: #15803d;
+}
+
+.toq-quiz-container .toq-feedback-incorrect {
+    color: #b91c1c;
+}
+
+/* ========================================
+   9. Answer explanations
+   ======================================== */
+
+.toq-quiz-container .toq-explanation-box {
+    min-width: 0;
+    max-width: 100%;
+
+    margin-top: 15px;
+    padding: 15px;
+
+    background: var(--toq-surface);
+    border-left: 4px solid var(--toq-primary);
+    border-radius: 5px;
+
+    font-size: 15px;
+    color: #374151;
+}
+
+.toq-quiz-container .toq-explanation-box strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.toq-quiz-container .toq-explanation-box p {
+    margin: 0;
+}
+
+/* ========================================
+   10. Quiz buttons
+   ======================================== */
+
+.toq-quiz-container button {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+
+    max-width: 100%;
+    padding: 12px 24px;
+
+    background: var(--toq-primary);
+    color: var(--toq-white);
+
+    border: none;
+    border-radius: 6px;
+
+    cursor: pointer;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.toq-quiz-container button:hover:not(:disabled) {
+    background: var(--toq-primary-hover);
+}
+
+.toq-quiz-container button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   11. Quiz actions
+   ======================================== */
+
+.toq-quiz-container .toq-quiz-actions {
+    min-width: 0;
+    max-width: 100%;
+
+    text-align: center;
+    margin-top: 30px;
+}
+
+.toq-quiz-container .toq-submit-quiz {
+    min-width: 200px;
+}
+
+.toq-quiz-container .toq-submit-message {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--toq-text-muted);
+}
+
+/* ========================================
+   12. Quiz results
+   ======================================== */
+
+.toq-quiz-container .toq-quiz-results {
+    min-width: 0;
+    max-width: 100%;
+
+    text-align: center;
+    padding: 35px 25px;
+    margin-top: 30px;
+
+    background: var(--toq-surface);
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
+}
+
+.toq-quiz-container .toq-quiz-results h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--toq-text);
+    margin: 0 0 15px;
+}
+
+.toq-quiz-container .toq-quiz-score {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--toq-primary);
+    margin: 15px 0;
+}
+
+.toq-quiz-container .toq-score-details {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.toq-quiz-container .toq-result-message {
+    font-size: 15px;
+    color: var(--toq-text-secondary);
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   13. Retake Quiz button
+   ======================================== */
+
+.toq-quiz-container .toq-retake-quiz {
+    background: var(--toq-white);
+    color: var(--toq-primary);
+    border: 1px solid var(--toq-primary);
+    min-width: 180px;
+}
+
+.toq-quiz-container .toq-retake-quiz:hover:not(:disabled) {
+    background: var(--toq-primary-light);
+    color: var(--toq-primary);
+}
+
+/* ========================================
+   14. Keyboard accessibility
+   ======================================== */
+
+.toq-quiz-container button:focus-visible,
+.toq-quiz-container .toq-hint-box summary:focus-visible,
+.toq-quiz-container .toq-quiz-results:focus-visible {
+    outline: 2px solid var(--toq-primary);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   15. Tablet and mobile responsiveness
+   ======================================== */
+
+@media screen and (max-width: 767px) {
+
+    .toq-quiz-container {
+        padding: 15px;
+        margin: 20px auto;
+        font-size: 15px;
+    }
+
+    .toq-quiz-container .toq-quiz-title {
+        font-size: 23px;
+    }
+
+    .toq-quiz-container .toq-quiz-description {
+        font-size: 15px;
+    }
+
+    .toq-quiz-container .toq-public-question {
+        padding: 12px;
+    }
+
+    .toq-quiz-container .toq-public-question legend {
+        font-size: 16px;
+    }
+
+    .toq-quiz-container .toq-public-answer {
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    .toq-quiz-container button {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .toq-quiz-container .toq-submit-quiz,
+    .toq-quiz-container .toq-retake-quiz {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .toq-quiz-container .toq-quiz-results {
+        padding: 25px 15px;
+    }
+
+    .toq-quiz-container .toq-quiz-results h3 {
+        font-size: 21px;
+    }
+
+    .toq-quiz-container .toq-quiz-score {
+        font-size: 38px;
+    }
+
+    .toq-quiz-container .toq-score-details {
+        font-size: 15px;
+    }
+
+    .toq-quiz-container .toq-result-message {
+        font-size: 14px;
+    }
+
+    .toq-quiz-container .toq-explanation-box {
+        padding: 12px;
+        font-size: 14px;
+    }
+}
+
+/* ========================================
+   16. Small mobile screens
+   ======================================== */
+
+@media screen and (max-width: 480px) {
+
+    .toq-quiz-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .toq-quiz-container .toq-quiz-title {
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    .toq-quiz-container .toq-public-question {
+        padding: 10px;
+    }
+
+    .toq-quiz-container .toq-public-question legend {
+        font-size: 15px;
+        padding: 0 4px;
+    }
+
+    .toq-quiz-container .toq-public-answer {
+        padding: 12px 10px;
+        gap: 10px;
+        font-size: 15px;
+    }
+
+    .toq-quiz-container .toq-hint-box {
+        padding: 10px;
+    }
+
+    .toq-quiz-container .toq-quiz-results {
+        padding: 20px 12px;
+    }
+
+    .toq-quiz-container button {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        white-space: normal;
+    }
+}
+
+/* ========================================
+   17. Reduced-motion accessibility
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .toq-quiz-container .toq-public-answer,
+    .toq-quiz-container .toq-progress-fill {
+        transition: none;
+    }
+}
+
+/* ========================================
+   18. High-contrast accessibility
+   ======================================== */
+
+@media (forced-colors: active) {
+
+    .toq-quiz-container .toq-public-answer:focus-within,
+    .toq-quiz-container button:focus-visible,
+    .toq-quiz-container .toq-hint-box summary:focus-visible,
+    .toq-quiz-container .toq-quiz-results:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 3px;
+    }
+
+    .toq-quiz-container .toq-progress-track {
+        border: 1px solid CanvasText;
+    }
+
+    .toq-quiz-container .toq-progress-fill {
+        forced-color-adjust: none;
+        background: Highlight;
+    }
+
+    .toq-quiz-container button {
+        border: 1px solid ButtonText;
+    }
+}

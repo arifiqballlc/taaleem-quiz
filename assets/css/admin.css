@@ -1,0 +1,290 @@
+/**
+ * Taaleem Online Quiz - Administration styles.
+ */
+
+/* ========================================
+   1. Question builder and design variables
+   ======================================== */
+
+#toq-question-builder {
+    --toq-admin-primary: #2271b1;
+    --toq-admin-text: #1d2327;
+    --toq-admin-white: #ffffff;
+    --toq-admin-border: #dcdcde;
+    --toq-admin-field-border: #c3c4c7;
+    --toq-admin-divider: #e5e7eb;
+    --toq-admin-background: #f6f7f7;
+    --toq-admin-success: #22c55e;
+    --toq-admin-success-bg: #f0fdf4;
+    --toq-admin-danger: #b32d2e;
+    --toq-admin-danger-bg: #fef2f2;
+
+    padding: 15px 0;
+}
+
+#toq-question-builder,
+#toq-question-builder *,
+#toq-question-builder *::before,
+#toq-question-builder *::after {
+    box-sizing: border-box;
+}
+
+#toq-question-builder #toq-questions-container {
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+/* ========================================
+   2. Question cards
+   ======================================== */
+
+#toq-question-builder .toq-question {
+    background: var(--toq-admin-white);
+    border: 1px solid var(--toq-admin-border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    min-width: 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+/* ========================================
+   3. Question headers
+   ======================================== */
+
+#toq-question-builder .toq-question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid var(--toq-admin-divider);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+#toq-question-builder .toq-question-number {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--toq-admin-text);
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   4. Field labels
+   ======================================== */
+
+#toq-question-builder .toq-question p {
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+#toq-question-builder .toq-question p strong {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--toq-admin-text);
+}
+
+/* ========================================
+   5. Text fields and textareas
+   ======================================== */
+
+#toq-question-builder .toq-question input[type="text"],
+#toq-question-builder .toq-question textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--toq-admin-field-border);
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--toq-admin-text);
+    background: var(--toq-admin-white);
+}
+
+#toq-question-builder .toq-question textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+#toq-question-builder .toq-question input[type="text"]:focus,
+#toq-question-builder .toq-question textarea:focus {
+    border-color: var(--toq-admin-primary);
+    box-shadow: 0 0 0 1px var(--toq-admin-primary);
+    outline: 2px solid transparent;
+}
+
+/* ========================================
+   6. Answer options
+   ======================================== */
+
+#toq-question-builder .toq-answer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding: 10px;
+    min-width: 0;
+    background: var(--toq-admin-background);
+    border: 1px solid var(--toq-admin-divider);
+    border-radius: 6px;
+}
+
+#toq-question-builder .toq-answer-row label {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 45px;
+    font-weight: 600;
+    color: var(--toq-admin-text);
+    cursor: pointer;
+}
+
+#toq-question-builder .toq-answer-row input[type="radio"] {
+    flex-shrink: 0;
+    margin: 0 8px 0 0;
+}
+
+#toq-question-builder .toq-answer-row .toq-answer-input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Highlight the selected correct answer. */
+
+#toq-question-builder .toq-answer-row:has(input[type="radio"]:checked) {
+    background: var(--toq-admin-success-bg);
+    border-color: var(--toq-admin-success);
+}
+
+/* ========================================
+   7. Add Question button
+   ======================================== */
+
+#toq-question-builder #toq-add-question {
+    padding: 6px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 5px;
+    max-width: 100%;
+    white-space: normal;
+}
+
+/* ========================================
+   8. Remove Question button
+   ======================================== */
+
+#toq-question-builder .button.toq-remove-question {
+    color: var(--toq-admin-danger);
+    border-color: var(--toq-admin-danger);
+    background: var(--toq-admin-white);
+    max-width: 100%;
+    white-space: normal;
+}
+
+#toq-question-builder .button.toq-remove-question:hover {
+    color: var(--toq-admin-danger);
+    border-color: var(--toq-admin-danger);
+    background: var(--toq-admin-danger-bg);
+}
+
+/* ========================================
+   9. Keyboard accessibility
+   ======================================== */
+
+#toq-question-builder .button:focus-visible,
+#toq-question-builder input[type="radio"]:focus-visible {
+    outline: 2px solid var(--toq-admin-primary);
+    outline-offset: 3px;
+}
+
+/* Preserve visible focus in high-contrast mode. */
+
+@media (forced-colors: active) {
+
+    #toq-question-builder .toq-question input[type="text"]:focus,
+    #toq-question-builder .toq-question textarea:focus,
+    #toq-question-builder .button:focus-visible,
+    #toq-question-builder input[type="radio"]:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+    }
+}
+
+/* ========================================
+   10. Tablet and mobile responsiveness
+   ======================================== */
+
+@media screen and (max-width: 782px) {
+
+    #toq-question-builder .toq-question {
+        padding: 15px;
+    }
+
+    #toq-question-builder .toq-question-header {
+        gap: 10px;
+    }
+
+    #toq-question-builder .toq-answer-row {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    #toq-question-builder .toq-question input[type="text"],
+    #toq-question-builder .toq-question textarea {
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   11. Small mobile screens
+   ======================================== */
+
+@media screen and (max-width: 480px) {
+
+    #toq-question-builder {
+        padding: 10px 0;
+    }
+
+    #toq-question-builder .toq-question {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    #toq-question-builder .toq-question-header {
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 15px;
+    }
+
+    #toq-question-builder .toq-question-number {
+        font-size: 16px;
+    }
+
+    #toq-question-builder .toq-answer-row {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    #toq-question-builder .toq-answer-row label {
+        min-width: 38px;
+    }
+
+    #toq-question-builder .toq-answer-row input[type="radio"] {
+        margin-right: 5px;
+    }
+
+    #toq-question-builder .toq-question input[type="text"],
+    #toq-question-builder .toq-question textarea {
+        padding: 8px 10px;
+    }
+
+    #toq-question-builder #toq-add-question {
+        width: 100%;
+        text-align: center;
+    }
+}
